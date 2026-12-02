@@ -2683,8 +2683,6 @@ PRODUCT_PACKAGES += \
     libmahalcontroller \
     libmetrics_logger \
     liboemservice \
-    libprotobuf-cpp-full-6.33.5-absl20260526 \
-    libprotobuf-cpp-lite-6.33.5-absl20260526 \
     libqorvo_uwb_params_nfcc \
     libril-aidl \
     libril_gfeature \
