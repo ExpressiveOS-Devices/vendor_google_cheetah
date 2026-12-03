@@ -64,7 +64,7 @@ service sysprop_listener_service /system/bin/sh -c "/system/bin/am start-foregro
     oneshot
     seclabel u:r:shell:s0
 
-on property:persist.vendor.verbose_logging_enabled=*
+on property:persist.vendor.verbose_logging_enabled=* && property:ro.debuggable=0
     setprop persist.vendor.sys.modem.logging.enable ${persist.vendor.verbose_logging_enabled}
     start sysprop_listener_service
 
