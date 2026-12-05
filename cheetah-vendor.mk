@@ -683,7 +683,6 @@ PRODUCT_COPY_FILES += \
     vendor/google/cheetah/proprietary/system_ext/etc/default-permissions/default-permissions-euiccpixel.xml:$(TARGET_COPY_OUT_SYSTEM_EXT)/etc/default-permissions/default-permissions-euiccpixel.xml \
     vendor/google/cheetah/proprietary/system_ext/etc/init/init.gs_watchdogd.rc:$(TARGET_COPY_OUT_SYSTEM_EXT)/etc/init/init.gs_watchdogd.rc \
     vendor/google/cheetah/proprietary/system_ext/etc/init/vendor.google.edgetpu_app_service@1.0-service.rc:$(TARGET_COPY_OUT_SYSTEM_EXT)/etc/init/vendor.google.edgetpu_app_service@1.0-service.rc \
-    vendor/google/cheetah/proprietary/system_ext/etc/permissions/com.android.hotwordenrollment.common.util.xml:$(TARGET_COPY_OUT_SYSTEM_EXT)/etc/permissions/com.android.hotwordenrollment.common.util.xml \
     vendor/google/cheetah/proprietary/system_ext/etc/permissions/com.android.omadm.radioconfig.xml:$(TARGET_COPY_OUT_SYSTEM_EXT)/etc/permissions/com.android.omadm.radioconfig.xml \
     vendor/google/cheetah/proprietary/system_ext/etc/permissions/com.android.qns.xml:$(TARGET_COPY_OUT_SYSTEM_EXT)/etc/permissions/com.android.qns.xml \
     vendor/google/cheetah/proprietary/system_ext/etc/permissions/com.google.android.camera.experimental2022_system.xml:$(TARGET_COPY_OUT_SYSTEM_EXT)/etc/permissions/com.google.android.camera.experimental2022_system.xml \
@@ -727,7 +726,6 @@ PRODUCT_PACKAGES += \
     com.google.edgetpu_app_service-V3-ndk \
     com.google.edgetpu_vendor_service-V2-ndk \
     libhbmsvmanager_jni \
-    NowPlayingPrebuilt \
     VZWAPNLib \
     AppDirectedSMSService \
     CarrierSettings \
@@ -735,12 +733,9 @@ PRODUCT_PACKAGES += \
     ConnMO \
     DCMO \
     DMService \
-    DevicePersonalizationAiAiPrebuiltPixel2022 \
     DiagMon \
     EuiccGoogle \
     GoogleCamera \
-    HotwordEnrollmentOKGoogleFUSIONPro \
-    HotwordEnrollmentXGoogleFUSIONPro \
     OemDmTrigger \
     PixelCameraServices \
     TetheringEntitlement \
@@ -762,7 +757,6 @@ PRODUCT_PACKAGES += \
     grilservice \
     libhwinfo \
     RadioConfigLib \
-    com.android.hotwordenrollment.common.util \
     com.google.android.camera.experimental2022_system \
     com.google.android.camera.extensions \
     com.google.pixel.camera.connectivity \
@@ -783,6 +777,18 @@ PRODUCT_PACKAGES += \
     vendor.google.edgetpu_app_service@1.0-service \
     android.hardware.boot-service.default_recovery-pixel \
     android.hardware.health-service.gs201_recovery
+
+ifeq ($(WITH_GMS),true)
+PRODUCT_COPY_FILES += \
+    vendor/google/cheetah/proprietary/system_ext/etc/permissions/com.android.hotwordenrollment.common.util.xml:$(TARGET_COPY_OUT_SYSTEM_EXT)/etc/permissions/com.android.hotwordenrollment.common.util.xml
+
+PRODUCT_PACKAGES += \
+    NowPlayingPrebuilt \
+    DevicePersonalizationAiAiPrebuiltPixel2022 \
+    HotwordEnrollmentOKGoogleFUSIONPro \
+    HotwordEnrollmentXGoogleFUSIONPro \
+    com.android.hotwordenrollment.common.util
+endif
 
 PRODUCT_PACKAGES += \
     product_priv-app_DMService_lib_arm_libdmengine_so \
